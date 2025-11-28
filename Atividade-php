@@ -1,0 +1,60 @@
+<?php
+
+iniciarJogo();
+
+function iniciarJogo() {
+    echo "Olá! Vamos começar o jogo de adivinhação!\n";
+    executarJogo();
+}
+
+function gerarNumeroSecreto() {
+    return random_int(1, 100);
+}
+
+function executarJogo() {
+
+    $secreto = gerarNumeroSecreto();
+    $tentativas = 0;
+    $encontrado = false;
+
+    while (!$encontrado) {
+
+        $entrada = readline("Escolha um número entre 1 e 100:\n");
+        $chute = (int)$entrada;
+        $tentativas++;
+        $pontos = max(0, 100 - ($tentativas * 5));
+
+        if ($chute === $secreto) {
+
+            $encontrado = true;
+            echo "Você acertou! O número era $secreto. Total de tentativas: $tentativas.\n";
+            echo avaliarPontuacao($pontos) . "\n";
+            break;
+
+        } elseif ($chute < $secreto) {
+
+            echo "O número secreto é maior que $chute. Continue tentando!\n";
+
+        } else {
+
+            echo "O número secreto é menor que $chute. Continue tentando!\n";
+
+        }
+
+        if ($pontos <= 0) {
+            echo "Sua pontuação chegou a zero. Fim de jogo!\n";
+            break;
+        }
+    }
+}
+
+function avaliarPontuacao($p) {
+
+    if ($p >= 95) {
+        return "Pontuação: $p. Incrível!";
+    } elseif ($p >= 70) {
+        return "Pontuação: $p. Muito bom!";
+    } else {
+        return "Pontuação: $p. Você consegue fazer melhor!";
+    }
+}
