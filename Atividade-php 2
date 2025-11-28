@@ -1,0 +1,29 @@
+<?php
+
+iniciarPrograma();
+
+function iniciarPrograma() {
+    saudacaoUsuario();
+    calcularPizzas();
+}
+
+function saudacaoUsuario() {
+    $nome = readline("Informe seu nome:\n");
+    echo "Olá, {$nome}!\nSeja bem-vindo ao Pizzômetro!\n";
+    sleep(2);
+}
+
+function calcularPizzas() {
+    $fatiasPorPizza = 12;
+    $fatiasPorPessoa = 3;
+
+    $totalPessoas = readline("Informe o número de pessoas no evento:\n");
+
+    $pizzas = ceil(($totalPessoas * $fatiasPorPessoa) / $fatiasPorPizza);
+
+    echo "Processando cálculo de pizzas...\n";
+    sleep(2);
+
+    echo "Para atender {$totalPessoas} pessoas, serão necessárias {$pizzas} pizzas.\n";
+    echo "Agradecemos por utilizar o Pizzômetro!\n";
+}
